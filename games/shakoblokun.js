@@ -159,7 +159,7 @@ function getNextItem() {
 
 let currentInput = [];
 let activeIndex = 0;
-let noEraserMode = false; // Флаг усложнения
+let noEraserMode = false;
 
 /* Открытие (модальное окно с правилами) */
 export function open(currentGame) {
@@ -219,8 +219,10 @@ function launchGameScreen(currentGame) {
     gameOverlay.id = 'shakoblokun-overlay';
     gameOverlay.className = 'hidden';
 
+    // НОВАЯ РАЗМЕТКА С КНОПКОЙ ЗАКРЫТЬ
     gameOverlay.innerHTML = `
       <div id="shako-topbar">
+        <button id="shako-close-btn" class="btn red">✖ Закрыть</button>
         <div id="shako-timer">60</div>
       </div>
       <div id="shako-content">
@@ -261,7 +263,6 @@ function initGameLogic(currentGame) {
   currentInput = Array(wordLen).fill('');
   activeIndex = 0;
 
-  // Проверка усложнений
   const isNoEraser = currentGame.hardMode && currentGame.hardMode.text === 'Запрещено использовать кнопку стирания.';
   noEraserMode = isNoEraser;
 
@@ -275,18 +276,17 @@ function initGameLogic(currentGame) {
   imgEl.style.visibility = 'visible';
   imgEl.onerror = () => { imgEl.style.display = 'none'; };
 
-  // --- УСЛОЖНЕНИЕ: КАРТИНКА НА 5 СЕКУНД ---
   if (currentGame.hardMode && currentGame.hardMode.text === 'Картинка будет показана только 5 секунд.') {
     setTimeout(() => {
       imgEl.style.visibility = 'hidden';
     }, 5000);
   }
-  // ------------------------------------------
 
   const slotsContainer = document.getElementById('shako-word-slots');
   const keyboardContainer = document.getElementById('shako-keyboard');
   const messageEl = document.getElementById('shako-message');
   const timerEl = document.getElementById('shako-timer');
+  const closeGameBtn = document.getElementById('shako-close-btn'); // Новая кнопка
 
   messageEl.textContent = '';
   messageEl.style.color = '';
@@ -297,11 +297,8 @@ function initGameLogic(currentGame) {
     const slot = document.createElement('div');
     slot.className = 'shako-slot';
     slot.dataset.index = i;
-    
-    // ИСПРАВЛЕНИЕ: Клик по слоту работает только если НЕ включен режим "без ластика"
     slot.onclick = () => {
-      if (noEraserMode) return; // Не даём стирать буквы кликом
-      
+      if (noEraserMode) return;
       if (currentInput[i] !== '') {
         currentInput[i] = '';
       }
@@ -356,6 +353,11 @@ function initGameLogic(currentGame) {
     keyboardContainer.appendChild(rowDiv);
   });
 
+  // Обработчик кнопки Закрыть в игре
+  closeGameBtn.onclick = () => {
+    endRound();
+  };
+
   function handleKeyPress(letter) {
     let targetIndex = -1;
     if (currentInput[activeIndex] === '') {
@@ -403,21 +405,19 @@ function initGameLogic(currentGame) {
       state.timerInterval = null;
       signalStart();
     } else {
-      // --- ИСПРАВЛЕНИЕ: Если неверно и стоит усложнение "Запрет стирания", сразу проигрыш ---
       if (isNoEraser) {
         slots.forEach(slot => slot.classList.add('wrong'));
         messageEl.innerHTML = 'Ошибка! Слово: ' + currentWord;
         messageEl.style.color = '#c62828';
         nextBtn.textContent = 'Завершить';
         nextBtn.style.display = 'flex';
-        
+
         clearInterval(state.timerInterval);
         state.timerInterval = null;
         signalEnd();
-        
+
         document.querySelectorAll('.shako-key').forEach(btn => btn.onclick = null);
       } else {
-        // Обычная логика (подсветка красным и ожидание исправления)
         slots.forEach(slot => slot.classList.add('wrong'));
         messageEl.textContent = 'Неправильно. Попробуйте еще раз!';
         messageEl.style.color = '#c62828';
