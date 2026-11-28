@@ -1,10 +1,12 @@
-const CACHE_NAME = 'nastolka-v12';
+const CACHE_NAME = 'nastolka-v13';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
+  './icon-192.png',   // Добавили иконку
+  './icon-512.png',   // Добавили иконку
   './games/draw.js',
   './games/speak.js',
   './games/show.js',
@@ -13,7 +15,7 @@ const ASSETS = [
   './games/blitz.js',
   './games/dice.js',
   './games/rules.js',
-  './games/shakoblokun.js' // Добавили новую игру
+  './games/shakoblokun.js'
 ];
 
 /* ============ INSTALL ============ */
