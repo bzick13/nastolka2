@@ -222,7 +222,7 @@ function launchGameScreen(currentGame) {
     // НОВАЯ РАЗМЕТКА С КНОПКОЙ ЗАКРЫТЬ
     gameOverlay.innerHTML = `
       <div id="shako-topbar">
-        <button id="shako-close-btn" class="btn red">✖ Закрыть</button>
+        <button id="shako-close-btn" class="btn red">Закрыть</button>
         <div id="shako-timer">60</div>
       </div>
       <div id="shako-content">
