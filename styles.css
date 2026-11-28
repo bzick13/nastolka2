@@ -442,7 +442,10 @@ h1 {
     gap: 10px;
     overflow-y: hidden;
   }
-  #shako-topbar { width: 100%; padding: 0 10px; margin-bottom: 5px; }
+  
+  #shako-topbar { width: 100%; padding: 0 10px; margin-bottom: 5px; justify-content: space-between; }
+  #shako-close-btn { padding: 6px 12px; font-size: 0.85rem; }
+  
   #shako-content { width: 45%; margin-top: 0; flex-direction: row; align-items: flex-start; justify-content: center; gap: 10px; flex-wrap: wrap; }
   #shako-image-container { width: 100%; max-width: 180px; margin-bottom: 5px; height: auto; max-height: 180px; }
   #shako-word-slots { width: 100%; margin-bottom: 5px; justify-content: center; }
@@ -680,14 +683,14 @@ h1 {
   flex-direction: column;
   align-items: center;
   padding: 10px;
-  overflow: hidden; /* Убираем скролл */
+  overflow: hidden;
   overscroll-behavior: none;
 }
 #shako-topbar {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between; /* Кнопка слева, таймер справа */
   padding: 10px 20px;
   min-height: 60px;
 }
@@ -730,6 +733,14 @@ h1 {
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
+/* НОВАЯ КНОПКА ЗАКРЫТИЯ В ИГРЕ */
+#shako-close-btn {
+  padding: 8px 15px;
+  font-size: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
 /* Адаптивный контент (картинка + слоты) */
 #shako-content {
   display: flex;
@@ -739,7 +750,7 @@ h1 {
   max-width: 500px;
   margin-top: 10px;
   flex: 1;
-  min-height: 0; /* Важно для flex-сжатия */
+  min-height: 0;
 }
 
 #shako-image-container {
